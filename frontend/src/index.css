@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; font-family: Inter, sans-serif; background: #071018; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #071018; color: #e8f0f5; }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(57,230,211,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(57,230,211,.025) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+.panel { background: linear-gradient(145deg, rgba(14,29,41,.94), rgba(9,20,29,.96)); border: 1px solid rgba(119,151,170,.16); }
+.scan-line { position: relative; overflow: hidden; }
+.scan-line::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(57,230,211,.08), transparent); transform: translateX(-100%); animation: scan 2.2s infinite; }
+@keyframes scan { to { transform: translateX(100%); } }
+@keyframes pulse-ring { 0%,100% { opacity:.45; transform:scale(.96) } 50% { opacity:1; transform:scale(1.03) } }
+.pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }

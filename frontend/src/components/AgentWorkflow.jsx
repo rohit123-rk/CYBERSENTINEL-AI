@@ -1,0 +1,9 @@
+import { Bot, BrainCircuit, Building2, DatabaseZap, FileCheck2 } from 'lucide-react'
+
+const icons = [DatabaseZap, BrainCircuit, Bot, Building2, FileCheck2]
+
+export default function AgentWorkflow({ workflow, active }) {
+  const defaults = ['Intelligence Agent', 'Context Agent', 'Investigation Agent', 'Business Impact Agent', 'Executive Report Agent'].map((agent) => ({ agent, status: active ? 'running' : 'queued', detail: active ? 'Processing assessment...' : 'Awaiting investigation' }))
+  const agents = workflow?.length ? workflow : defaults
+  return <section className="panel rounded-2xl p-5 lg:p-6"><div className="mb-6"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-cyan">Orchestration layer</p><h3 className="mt-1 text-lg font-semibold text-white">Agent workflow</h3></div><div className="grid gap-3 sm:grid-cols-5">{agents.map((item, i) => { const Icon = icons[i]; const complete = item.status === 'complete'; return <div key={item.agent} className="relative rounded-xl border border-white/[.07] bg-black/10 p-4"><div className={`mb-4 grid h-9 w-9 place-items-center rounded-lg border ${complete ? 'border-lime/20 bg-lime/10 text-lime' : active ? 'pulse-ring border-cyan/30 bg-cyan/10 text-cyan' : 'border-white/10 text-slate-600'}`}><Icon className="h-4 w-4" /></div><p className="text-xs font-semibold text-slate-200">{item.agent}</p><p className="mt-2 text-[11px] leading-4 text-slate-500">{item.detail}</p><div className="mt-3 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider"><span className={`h-1.5 w-1.5 rounded-full ${complete ? 'bg-lime' : active ? 'bg-cyan' : 'bg-slate-700'}`} /><span className={complete ? 'text-lime' : active ? 'text-cyan' : 'text-slate-600'}>{item.status}</span></div>{i < 4 && <div className="absolute -right-2 top-8 z-10 hidden h-px w-4 bg-white/10 sm:block" />}</div> })}</div></section>
+}

@@ -1,0 +1,40 @@
+{
+  "categories": {
+    "Phishing": {
+      "indicators": ["login", "verify", "account", "secure", "signin", "update", "wallet", "bonus", "gift"],
+      "business_risks": ["credential theft", "business email compromise", "account takeover", "fraudulent payments"],
+      "controls": ["Block the indicator at DNS, proxy, and email security layers", "Reset exposed credentials and revoke active sessions", "Search mailboxes and endpoint telemetry for related activity"]
+    },
+    "Malware Distribution": {
+      "indicators": ["download", "payload", "installer", "update", "patch", "crack", "exe", "zip"],
+      "business_risks": ["endpoint compromise", "ransomware deployment", "data exfiltration", "service disruption"],
+      "controls": ["Quarantine affected endpoints and preserve forensic evidence", "Block hashes, domains, URLs, and IP addresses across security controls", "Hunt for process, persistence, and command-and-control indicators"]
+    },
+    "Command and Control": {
+      "indicators": ["c2", "command", "control", "beacon", "botnet", "tunnel"],
+      "business_risks": ["persistent unauthorized access", "remote control of assets", "data theft", "lateral movement"],
+      "controls": ["Isolate communicating hosts immediately", "Block egress traffic to the indicator", "Review identity, network, and endpoint logs for lateral movement"]
+    },
+    "Suspicious Infrastructure": {
+      "indicators": ["new", "unknown", "dynamic", "proxy", "redirect", "short", "free"],
+      "business_risks": ["third-party compromise", "brand impersonation", "supply-chain exposure", "unauthorized data access"],
+      "controls": ["Apply enhanced monitoring and temporary access restrictions", "Validate vendor ownership and business justification", "Require security review before allowlisting"]
+    },
+    "Benign": {
+      "indicators": [],
+      "business_risks": ["limited immediate risk based on available evidence"],
+      "controls": ["Continue routine monitoring", "Reassess if new intelligence or suspicious behavior emerges"]
+    }
+  },
+  "compliance": {
+    "credential_theft": ["SOC 2 access controls", "ISO 27001 identity management", "NIST CSF Protect"],
+    "data_exfiltration": ["GDPR breach obligations", "HIPAA Security Rule", "PCI DSS incident response"],
+    "service_disruption": ["business continuity commitments", "operational resilience requirements", "customer SLA obligations"]
+  },
+  "severity_thresholds": {
+    "Critical": 80,
+    "High": 60,
+    "Medium": 30,
+    "Low": 0
+  }
+}
